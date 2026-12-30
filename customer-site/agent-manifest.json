@@ -1,0 +1,66 @@
+{
+  "brand": "Repair Finder",
+  "networks": [
+    {
+      "name": "customer_agent",
+      "front_man": "repair_assistant",
+      "hocon": "./customer_agent.network.json",
+      "description": "Find, compare and book a local appliance repair worker.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "My AC stopped cooling. I need someone tomorrow morning, around 800 rupees."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8080"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the sites in allowed_peers, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "customer_agent",
+    "front_man": "repair_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2563eb"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "customer_agent",
+        "front_man": "repair_assistant",
+        "aliases": [
+          "customer_agent",
+          "repair_assistant"
+        ],
+        "url": "customer_agent"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

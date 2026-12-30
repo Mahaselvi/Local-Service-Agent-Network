@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "customer_agent",
+      "front_man": "repair_assistant",
+      "aliases": [
+        "customer_agent",
+        "repair_assistant"
+      ],
+      "url": "customer_agent"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

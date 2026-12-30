@@ -1,0 +1,3 @@
+{"version":1,"networks":{"customer_agent":{}},
+"_comment": "Empty for now; test worker url is in customer_agent.hocon"}
+ 
