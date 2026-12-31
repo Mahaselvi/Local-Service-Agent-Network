@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "quickfix_appliances",
+      "front_man": "quickfix_assistant",
+      "aliases": [
+        "quickfix_appliances",
+        "quickfix_assistant"
+      ],
+      "url": "quickfix_appliances"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Trust Board helps visitors check registered service workers and their verification status."
+  >
+
+  <meta name="theme-color" content="#2476a8">
+
+  <title>Trust Board | Worker Verification</title>
+
+  <link rel="icon" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <h1>Trust Board</h1>
+      <p>Reliable information. Transparent worker verification.</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro-section">
+      <h2>About Trust Board</h2>
+
+      <p>
+        Trust Board helps visitors check registered service workers,
+        review available ratings and completed-job information,
+        and understand whether a worker has been independently verified.
+      </p>
+    </section>
+
+    <section class="directory-section">
+      <h2>Worker Directory</h2>
+
+      <p class="section-description">
+        Browse the available worker records below.
+      </p>
+
+      <div class="worker-list">
+
+        <article class="worker-card">
+          <h3>QuickFix Appliances</h3>
+
+          <p>Appliance repair and maintenance services.</p>
+
+          <p>
+            Registration:
+            <strong>Registered in demo directory</strong>
+          </p>
+
+          <p>
+            Verification:
+            <strong>Pending independent verification</strong>
+          </p>
+
+          <p>
+            Claimed rating:
+            <strong>4.8 (sample data)</strong>
+          </p>
+
+          <p>
+            Claimed completed jobs:
+            <strong>125 (sample data)</strong>
+          </p>
+
+          <p class="disclaimer">
+            These ratings and job counts are demonstration claims,
+            not independently verified records.
+          </p>
+        </article>
+
+        <article class="worker-card">
+          <h3>Ravi Home Services</h3>
+
+          <p>General home services.</p>
+
+          <p>
+            Registration:
+            <strong>Registered in demo directory</strong>
+          </p>
+
+          <p>
+            Verification:
+            <strong>Pending independent verification</strong>
+          </p>
+
+          <p>
+            Claimed rating:
+            <strong>4.6 (sample data)</strong>
+          </p>
+
+          <p>
+            Claimed completed jobs:
+            <strong>98 (sample data)</strong>
+          </p>
+
+          <p class="disclaimer">
+            These ratings and job counts are demonstration claims,
+            not independently verified records.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="assistant-section" id="assistant">
+
+      <h2>Trust Board AI Assistant</h2>
+
+      <p>
+        Enter a worker's website URL in the assistant to check
+        the available registration and verification information.
+      </p>
+
+      <p id="assistant-status" role="status" aria-live="polite">
+        Loading Trust Board assistant...
+      </p>
+
+      <div id="agent-app">
+
+        <div data-ns-slot="header"></div>
+
+        <div data-ns-slot="agents"></div>
+
+        <div data-ns-slot="settings"></div>
+
+        <div data-ns-slot="chat"></div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Trust Board — Worker Verification Directory</p>
+      <p>Demonstration project. Verification claims are not guarantees.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

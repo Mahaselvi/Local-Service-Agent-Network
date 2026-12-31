@@ -1,0 +1,81 @@
+{
+  "brand": "QuickFix Appliances Assistant",
+  "networks": [
+    {
+      "name": "quickfix_appliances",
+      "front_man": "quickfix_assistant",
+      "hocon": "./quickfix_appliances.network.json",
+      "description": "Learn about QuickFix Appliances, its repair services, service availability and worker registration status.",
+      "tags": ["agentified-website"],
+      "sample_queries": [
+        "Tell me about QuickFix Appliances.",
+        "What repair services do you offer?",
+        "Tell me about refrigerator repair.",
+        "Is washing machine repair available?",
+        "What is your worker verification status?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No partner sites configured yet."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "quickfix_appliances",
+    "front_man": "quickfix_assistant",
+    "available": false,
+    "reason": "Static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2476a8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "quickfix_appliances",
+        "front_man": "quickfix_assistant",
+        "aliases": [
+          "quickfix_appliances",
+          "quickfix_assistant"
+        ],
+        "url": "quickfix_appliances"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_company_profile",
+      "get_services",
+      "get_service_details",
+      "check_service_availability",
+      "get_worker_status",
+      "get_quote",
+      "counter_offer",
+      "book_slot"
+    ]
+  }
+}

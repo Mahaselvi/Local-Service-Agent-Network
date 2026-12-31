@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "trust_board",
+      "front_man": "trust_board_assistant",
+      "aliases": [
+        "trust_board",
+        "trust_board_assistant"
+      ],
+      "url": "trust_board"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

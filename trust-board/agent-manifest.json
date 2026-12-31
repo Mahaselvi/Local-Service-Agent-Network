@@ -1,0 +1,78 @@
+{
+  "brand": "Trust Board",
+  "networks": [
+    {
+      "name": "trust_board",
+      "front_man": "trust_board_assistant",
+      "hocon": "./trust_board.network.json",
+      "description": "Check worker registration, verification status and demo registry information.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Is this worker registered?",
+        "Is this worker independently verified?",
+        "What is this worker's claimed rating?",
+        "How many jobs does this worker claim to have completed?",
+        "Check QuickFix Appliances."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8082"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "QuickFix only, after visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "trust_board",
+    "front_man": "trust_board_assistant",
+    "available": false,
+    "reason": "Static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2476a8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "trust_board",
+        "front_man": "trust_board_assistant",
+        "aliases": [
+          "trust_board",
+          "trust_board_assistant"
+        ],
+        "url": "trust_board"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_worker"
+    ]
+  }
+}
