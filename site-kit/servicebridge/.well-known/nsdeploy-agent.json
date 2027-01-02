@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "servicebridge",
+  "front_man": "servicebridge_assistant",
+  "available": false,
+  "reason": "Static bundle; public MCP facade requires an application host."
+}

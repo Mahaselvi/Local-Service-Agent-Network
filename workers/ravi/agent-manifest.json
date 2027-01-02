@@ -1,0 +1,83 @@
+{
+  "brand": "Ravi AC Repairs Assistant",
+  "networks": [
+    {
+      "name": "ravi_ac_repairs",
+      "front_man": "ravi_assistant",
+      "hocon": "./northstar_appliance.network.json",
+      "description": "Ask Ravi AC Repairs about air conditioner repair, servicing, installation and gas refilling. Get AC repair estimates, negotiate prices and request appointments.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What AC services do you provide?",
+        "Do you repair split ACs?",
+        "My AC is not cooling. Can I get a repair estimate?",
+        "Can you reduce the repair price?",
+        "Can I request an AC repair appointment for tomorrow?",
+        "What areas do you serve?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081",
+    "http://[::1]:8083"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only approved partner websites, after visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "ravi_ac_repairs",
+    "front_man": "ravi_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2457d6"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "ravi_ac_repairs",
+        "front_man": "ravi_assistant",
+        "aliases": [
+          "ravi_ac_repairs",
+          "ravi_assistant"
+        ],
+        "url": "ravi_ac_repairs"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/bridge-actions.html",
+    "agentTools": [
+      "get_services",
+      "get_quote",
+      "counter_offer",
+      "book_slot"
+    ]
+  }
+}

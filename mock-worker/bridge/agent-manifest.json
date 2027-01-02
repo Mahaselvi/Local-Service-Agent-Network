@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "northstar_appliance"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

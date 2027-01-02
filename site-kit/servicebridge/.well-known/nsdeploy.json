@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "servicebridge",
+      "front_man": "servicebridge_assistant",
+      "aliases": [
+        "servicebridge",
+        "servicebridge_assistant"
+      ],
+      "url": "servicebridge"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

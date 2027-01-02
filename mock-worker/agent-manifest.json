@@ -1,0 +1,84 @@
+{
+  "brand": "Northstar Appliance Care Assistant",
+  "networks": [
+    {
+      "name": "northstar_appliance",
+      "front_man": "northstar_assistant",
+      "hocon": "./northstar_appliance.network.json",
+      "description": "Ask about appliance repair services, get repair estimates, negotiate prices and book repair appointments.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What appliance repair services do you provide?",
+        "Do you repair Samsung refrigerators?",
+        "My AC is not cooling. Can I get a repair estimate?",
+        "Can you reduce the repair price to 800?",
+        "Can I book a repair appointment for tomorrow?",
+        "What areas do you serve?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+  "http://localhost:8081",
+  "http://[::1]:8083",
+  "http://[::1]:8085"
+],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only approved partner websites, after visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "northstar_appliance",
+    "front_man": "northstar_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1b5e73"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "northstar_appliance",
+        "front_man": "northstar_assistant",
+        "aliases": [
+          "northstar_appliance",
+          "northstar_assistant"
+        ],
+        "url": "northstar_appliance"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/bridge-actions.html",
+    "agentTools": [
+      "get_services",
+      "get_quote",
+      "counter_offer",
+      "book_slot"
+    ]
+  }
+}

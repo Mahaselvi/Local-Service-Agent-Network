@@ -1,0 +1,65 @@
+{
+  "brand": "ServiceBridge Customer Assistant",
+  "networks": [
+    {
+      "name": "servicebridge",
+      "front_man": "servicebridge_assistant",
+      "hocon": "./servicebridge.network.json",
+      "description": "Discover local service providers, compare repair estimates, negotiate prices and coordinate bookings.",
+      "tags": ["agentified-website"],
+      "sample_queries": [
+        "Find an AC repair provider.",
+        "Compare repair estimates from different providers.",
+        "Negotiate repair price.",
+        "Book a repair appointment."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://[::1]:8083",
+    "http://[::1]:8084"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contact provider agents with visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "servicebridge",
+    "front_man": "servicebridge_assistant",
+    "available": false,
+    "reason": "Static bundle; public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2457d6"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "servicebridge",
+        "front_man": "servicebridge_assistant",
+        "aliases": ["servicebridge", "servicebridge_assistant"],
+        "url": "servicebridge"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

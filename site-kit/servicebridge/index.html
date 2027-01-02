@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ServiceBridge | Find Trusted Local Services</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="Assistant.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#" class="logo">Service<span>Bridge.</span></a>
+
+    <nav>
+      <a href="#services">Explore Services</a>
+      <a href="#providers">Providers</a>
+      <a href="#how-it-works">How It Works</a>
+    </nav>
+
+    <button class="login-btn">Sign In</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">YOUR LOCAL SERVICE NETWORK</span>
+
+        <h1>Local help.<br><span>Made simple.</span></h1>
+
+        <p>
+          Find trusted professionals, compare service estimates
+          and get the help you need — all in one place.
+        </p>
+
+        <div class="search-box">
+          <input
+            type="text"
+            id="service-search"
+            placeholder="What service do you need?">
+          <button id="search-btn">Find Services</button>
+        </div>
+
+        <div class="location">
+          <span>📍</span>
+          <span>Currently exploring: Marrow Point</span>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-icon">🛠️</div>
+        <h3>One request. Multiple providers.</h3>
+        <p>Explore available professionals and compare their estimates.</p>
+        <div class="hero-card-bottom">
+          <span class="status-dot"></span>
+          Your service connection starts here
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section" id="services">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">EXPLORE</span>
+          <h2>What do you need help with?</h2>
+          <p>Choose a service to find available professionals.</p>
+        </div>
+      </div>
+
+      <div class="service-grid">
+        <button class="service-card" data-service="AC Repair">
+          <span class="service-icon">❄️</span>
+          <h3>AC Repair</h3>
+          <p>Repair and maintenance</p>
+        </button>
+
+        <button class="service-card" data-service="Appliance Repair">
+          <span class="service-icon">🔧</span>
+          <h3>Appliance Repair</h3>
+          <p>Home appliance solutions</p>
+        </button>
+
+        <button class="service-card" data-service="Home Cleaning">
+          <span class="service-icon">🧹</span>
+          <h3>Home Cleaning</h3>
+          <p>Cleaning assistance</p>
+        </button>
+
+        <button class="service-card" data-service="Electrical Services">
+          <span class="service-icon">💡</span>
+          <h3>Electrical</h3>
+          <p>Electrical repairs</p>
+        </button>
+
+        <button class="service-card" data-service="Plumbing">
+          <span class="service-icon">🚰</span>
+          <h3>Plumbing</h3>
+          <p>Plumbing solutions</p>
+        </button>
+
+        <button class="service-card" data-service="Other Services">
+          <span class="service-icon">＋</span>
+          <h3>Other Services</h3>
+          <p>Explore more services</p>
+        </button>
+      </div>
+    </section>
+
+    <section class="providers-section" id="providers">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">OUR NETWORK</span>
+          <h2>Available service providers</h2>
+          <p>Explore providers currently connected to our demonstration network.</p>
+        </div>
+        <span class="demo-label">DEMO NETWORK</span>
+      </div>
+
+      <div class="provider-grid">
+
+        <article class="provider-card">
+          <div class="provider-top">
+            <div class="provider-avatar">N</div>
+            <span class="available-label">Available</span>
+          </div>
+
+          <h3>Northstar Appliance Care</h3>
+          <p class="provider-owner">Alex Morgan</p>
+
+          <div class="provider-info">
+            <span>📍 Marrow Point and nearby</span>
+            <span>🔧 AC and appliance repairs</span>
+            <span>🕒 Mon–Sat, 9 AM–7 PM</span>
+          </div>
+
+          <button class="provider-btn" data-provider="Northstar Appliance Care">
+            Explore Provider
+          </button>
+        </article>
+
+        <article class="provider-card">
+          <div class="provider-top">
+            <div class="provider-avatar ravi-avatar">R</div>
+            <span class="available-label">Available</span>
+          </div>
+
+          <h3>Ravi AC Repairs</h3>
+          <p class="provider-owner">Technician Ravi</p>
+
+          <div class="provider-info">
+            <span>📍 Marrow Point and nearby</span>
+            <span>❄️ AC repair and servicing</span>
+            <span>🕒 Mon–Sat, 9 AM–7 PM</span>
+          </div>
+
+          <button class="provider-btn" data-provider="Ravi AC Repairs">
+            Explore Provider
+          </button>
+        </article>
+
+      </div>
+
+      <p class="network-note">
+        These are demonstration providers. Live provider discovery and
+        multi-provider estimate collection will be connected in the next stage.
+      </p>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <span class="eyebrow">SIMPLE PROCESS</span>
+      <h2>How ServiceBridge works</h2>
+
+      <div class="steps-grid">
+        <div class="step">
+          <span class="step-number">01</span>
+          <h3>Describe your need</h3>
+          <p>Tell us what service you are looking for and where you need it.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-number">02</span>
+          <h3>Compare providers</h3>
+          <p>Explore available providers and compare their service estimates.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-number">03</span>
+          <h3>Choose and negotiate</h3>
+          <p>Discuss the price with your selected provider before proceeding.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-number">04</span>
+          <h3>Confirm your booking</h3>
+          <p>Review the details and confirm your service request.</p>
+        </div>
+      </div>
+    </section>
+        <!-- ServiceBridge AI Assistant -->
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <span class="eyebrow">YOUR SERVICE ASSISTANT</span>
+      <h2 id="assistant-heading">Ask ServiceBridge</h2>
+
+      <p>
+        Describe your service needs, discover providers,
+        compare estimates and get help with bookings.
+      </p>
+
+      <p class="assistant-note">
+        You approve requests to contact providers and confirm bookings.
+      </p>
+
+      <p id="assistant-status" role="status">
+        Connecting your assistant...
+      </p>
+
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section class="bottom-banner">
+      <div>
+        <span class="eyebrow">SERVICEBRIDGE</span>
+        <h2>Better connections.<br>Better service experiences.</h2>
+      </div>
+      <a href="#services" class="banner-btn">Explore Services →</a>
+    </section>
+
+  </main>
+
+  <footer>
+    <a href="#" class="logo">Service<span>Bridge.</span></a>
+    <p>Connecting customers with local service professionals.</p>
+    <small>© 2026 ServiceBridge. Demonstration project.</small>
+  </footer>
+
+  <script src="script.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>
